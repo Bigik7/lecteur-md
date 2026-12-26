@@ -1,0 +1,5 @@
+/dist/
+/bin/
+*.exe
+lecteurmd-config.json
+.DS_Store

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LecteurMD</title>
+  <link rel="stylesheet" href="/chroma.css">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="theme-light">
+  <div id="drop-overlay" class="drop-overlay hidden" aria-hidden="true">
+    <div class="drop-card">Déposez le fichier Markdown pour l’ouvrir</div>
+  </div>
+
+  <header class="toolbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">MD</span>
+      <div>
+        <strong>LecteurMD</strong>
+        <span id="doc-name" class="doc-name">Aucun fichier ouvert</span>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button type="button" id="btn-open" class="btn primary" title="Ouvrir (Ctrl+O)">Ouvrir</button>
+
+      <div class="menu">
+        <button type="button" id="btn-recents" class="btn" aria-haspopup="true">Récents</button>
+        <div id="recents-menu" class="menu-panel hidden" role="menu"></div>
+      </div>
+
+      <button type="button" id="btn-toc" class="btn" title="Afficher ou masquer le sommaire">Sommaire</button>
+
+      <div class="size-controls" title="Taille du texte">
+        <button type="button" id="btn-font-dec" class="btn icon" aria-label="Réduire le texte">A−</button>
+        <button type="button" id="btn-font-reset" class="btn icon" aria-label="Taille par défaut">A</button>
+        <button type="button" id="btn-font-inc" class="btn icon" aria-label="Agrandir le texte">A+</button>
+      </div>
+
+      <button type="button" id="btn-search" class="btn" title="Rechercher (Ctrl+F)">Rechercher</button>
+      <button type="button" id="btn-reload" class="btn" title="Recharger (F5)">Recharger</button>
+      <button type="button" id="btn-print" class="btn" title="Imprimer ou PDF (Ctrl+P)">Imprimer</button>
+      <button type="button" id="btn-theme" class="btn" title="Changer le thème">Sombre</button>
+    </div>
+  </header>
+
+  <div id="search-bar" class="search-bar hidden">
+    <input id="search-input" type="search" placeholder="Rechercher dans le document…" autocomplete="off">
+    <span id="search-count" class="search-count"></span>
+    <button type="button" id="search-prev" class="btn icon" aria-label="Occurrence précédente">↑</button>
+    <button type="button" id="search-next" class="btn icon" aria-label="Occurrence suivante">↓</button>
+    <button type="button" id="search-close" class="btn icon" aria-label="Fermer la recherche">✕</button>
+  </div>
+
+  <div class="workspace">
+    <aside id="toc" class="toc">
+      <div class="toc-head">
+        <h2>Sommaire</h2>
+        <button type="button" id="toc-collapse" class="btn icon" aria-label="Replier le sommaire">⟨</button>
+      </div>
+      <nav id="toc-list" class="toc-list" aria-label="Sommaire du document"></nav>
+    </aside>
+
+    <main id="main" class="main">
+      <section id="welcome" class="welcome">
+        <div class="welcome-card">
+          <p class="eyebrow">Lecteur Markdown pour Windows</p>
+          <h1>Lisez vos fichiers <span>.md</span> confortablement</h1>
+          <p class="lead">Ouvrez un document, parcourez le sommaire, changez le thème et retrouvez vos fichiers récents. Aucune installation, un seul exécutable.</p>
+          <button type="button" id="btn-open-welcome" class="btn primary large">Ouvrir un fichier .md</button>
+          <div id="drop-zone" class="drop-zone">
+            <strong>Glissez-déposez un fichier ici</strong>
+            <span>Formats acceptés : .md, .markdown, .txt</span>
+          </div>
+          <div id="welcome-recents" class="welcome-recents"></div>
+          <p class="hint">Raccourcis : Ctrl+O ouvrir · Ctrl+F rechercher · F5 recharger · Ctrl+P imprimer</p>
+        </div>
+      </section>
+
+      <article id="document" class="document hidden" tabindex="-1"></article>
+      <p id="status" class="status hidden" role="status"></p>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
