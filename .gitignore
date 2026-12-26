@@ -1,5 +1,7 @@
 /dist/
 /bin/
 *.exe
+*.dll
 lecteurmd-config.json
 .DS_Store
+Thumbs.db
